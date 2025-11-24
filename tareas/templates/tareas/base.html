@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Define el juego de caracteres UTF-8 para mostrar acentos correctamente -->
+    <meta charset="UTF-8">
+    
+    <!-- Hace que la página sea responsive (se adapte a móviles) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Título de la página (aparece en la pestaña del navegador) -->
+    <!-- block title permite que cada página defina su propio título -->
+    <title>{% block title %}Gestor de Tareas{% endblock %}</title>
+    
+    <!-- Importa Bootstrap 5 desde CDN para los estilos -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Importa iconos de Bootstrap -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    
+    <!-- Bloque para CSS adicional que pueden añadir otras plantillas -->
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <!-- Barra de navegación -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <!-- Logo/Nombre de la aplicación -->
+            <a class="navbar-brand" href="{% url 'tareas:lista_tareas' %}">
+                <i class="bi bi-check2-square"></i> Gestor de Tareas
+            </a>
+            
+            <!-- Botón hamburguesa para móviles -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Menú de navegación -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <!-- Si el usuario está autenticado -->
+                    {% if user.is_authenticated %}
+                        <!-- Link a la lista de tareas -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'tareas:lista_tareas' %}">
+                                <i class="bi bi-list-task"></i> Mis Tareas
+                            </a>
+                        </li>
+                        
+                        <!-- Link para agregar tarea -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'tareas:agregar_tarea' %}">
+                                <i class="bi bi-plus-circle"></i> Nueva Tarea
+                            </a>
+                        </li>
+                        
+                        <!-- Muestra el nombre del usuario -->
+                        <li class="nav-item">
+                            <span class="nav-link">
+                                <i class="bi bi-person-circle"></i> {{ user.username }}
+                            </span>
+                        </li>
+                        
+                        <!-- Link para cerrar sesión -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'tareas:logout' %}">
+                                <i class="bi bi-box-arrow-right"></i> Cerrar Sesión
+                            </a>
+                        </li>
+                    
+                    <!-- Si el usuario NO está autenticado -->
+                    {% else %}
+                        <!-- Link para iniciar sesión -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'tareas:login' %}">
+                                <i class="bi bi-box-arrow-in-right"></i> Iniciar Sesión
+                            </a>
+                        </li>
+                        
+                        <!-- Link para registrarse -->
+                        <li class="nav-item">
+                            <a class="nav-link" href="{% url 'tareas:registro' %}">
+                                <i class="bi bi-person-plus"></i> Registrarse
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor principal -->
+    <div class="container mt-4">
+        <!-- Mensajes flash (éxito, error, etc.) -->
+        {% if messages %}
+            {% for message in messages %}
+                <!-- Muestra cada mensaje con su tipo (success, error, info, warning) -->
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <!-- Botón para cerrar el mensaje -->
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <!-- Contenido de cada página -->
+        <!-- block content es donde cada plantilla pondrá su contenido específico -->
+        {% block content %}
+        {% endblock %}
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light text-center text-muted py-4 mt-5">
+        <div class="container">
+            <p class="mb-0">© 2025 Gestor de Tareas - Desarrollado por Patricio Becar Elissegaray</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript de Bootstrap (necesario para el menú hamburguesa y alerts) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Bloque para JavaScript adicional -->
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

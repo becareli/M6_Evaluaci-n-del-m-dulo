@@ -1,0 +1,117 @@
+<!-- Extiende de la plantilla base -->
+{% extends 'tareas/base.html' %}
+
+<!-- Define el título específico de esta página -->
+{% block title %}Registro - Gestor de Tareas{% endblock %}
+
+<!-- Contenido específico de esta página -->
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <!-- Tarjeta con el formulario -->
+        <div class="card shadow">
+            <!-- Encabezado de la tarjeta -->
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-person-plus"></i> Crear Cuenta
+                </h4>
+            </div>
+            
+            <div class="card-body">
+                <!-- Formulario de registro -->
+                <!-- method="post": envía datos al servidor -->
+                <!-- action="": envía a la misma URL -->
+                <form method="post" action="">
+                    <!-- Token de seguridad de Django (obligatorio en todos los POST) -->
+                    {% csrf_token %}
+                    
+                    <!-- Campo de Usuario -->
+                    <div class="mb-3">
+                        <label for="{{ form.username.id_for_label }}" class="form-label">
+                            <i class="bi bi-person"></i> Usuario
+                        </label>
+                        <!-- Renderiza el campo username del formulario -->
+                        {{ form.username }}
+                        
+                        <!-- Muestra errores del campo si los hay -->
+                        {% if form.username.errors %}
+                            <div class="text-danger small">
+                                {{ form.username.errors }}
+                            </div>
+                        {% endif %}
+                        
+                        <!-- Texto de ayuda -->
+                        <div class="form-text">
+                            Letras, dígitos y @/./+/-/_ únicamente.
+                        </div>
+                    </div>
+
+                    <!-- Campo de Email -->
+                    <div class="mb-3">
+                        <label for="{{ form.email.id_for_label }}" class="form-label">
+                            <i class="bi bi-envelope"></i> Email
+                        </label>
+                        {{ form.email }}
+                        {% if form.email.errors %}
+                            <div class="text-danger small">
+                                {{ form.email.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Campo de Contraseña -->
+                    <div class="mb-3">
+                        <label for="{{ form.password1.id_for_label }}" class="form-label">
+                            <i class="bi bi-lock"></i> Contraseña
+                        </label>
+                        {{ form.password1 }}
+                        {% if form.password1.errors %}
+                            <div class="text-danger small">
+                                {{ form.password1.errors }}
+                            </div>
+                        {% endif %}
+                        <div class="form-text">
+                            Mínimo 8 caracteres. No puede ser muy común.
+                        </div>
+                    </div>
+
+                    <!-- Campo de Confirmar Contraseña -->
+                    <div class="mb-3">
+                        <label for="{{ form.password2.id_for_label }}" class="form-label">
+                            <i class="bi bi-lock-fill"></i> Confirmar Contraseña
+                        </label>
+                        {{ form.password2 }}
+                        {% if form.password2.errors %}
+                            <div class="text-danger small">
+                                {{ form.password2.errors }}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <!-- Muestra errores generales del formulario -->
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+                    <!-- Botón de envío -->
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-check-circle"></i> Registrarse
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <!-- Pie de la tarjeta con link a login -->
+            <div class="card-footer text-center">
+                <small>
+                    ¿Ya tienes cuenta? 
+                    <a href="{% url 'tareas:login' %}">Inicia sesión aquí</a>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'tareas/base.html' %}
+
+{% block title %}{{ tarea.titulo }} - Gestor de Tareas{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <!-- Botón para volver atrás -->
+        <div class="mb-3">
+            <a href="{% url 'tareas:lista_tareas' %}" class="btn btn-secondary btn-sm">
+                <i class="bi bi-arrow-left"></i> Volver a Mis Tareas
+            </a>
+        </div>
+
+        <!-- Tarjeta con el detalle completo de la tarea -->
+        <div class="card shadow">
+            <!-- Encabezado con el título -->
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="bi bi-file-text"></i> Detalle de la Tarea
+                </h4>
+            </div>
+            
+            <div class="card-body">
+                <!-- Información de la tarea -->
+                <div class="mb-4">
+                    <!-- ID de la tarea -->
+                    <div class="mb-3">
+                        <h6 class="text-muted text-uppercase small">
+                            <i class="bi bi-hash"></i> ID de la Tarea
+                        </h6>
+                        <p class="lead">{{ tarea.id }}</p>
+                    </div>
+                    
+                    <!-- Título -->
+                    <div class="mb-3">
+                        <h6 class="text-muted text-uppercase small">
+                            <i class="bi bi-card-heading"></i> Título
+                        </h6>
+                        <h3 class="text-primary">{{ tarea.titulo }}</h3>
+                    </div>
+                    
+                    <!-- Descripción -->
+                    <div class="mb-3">
+                        <h6 class="text-muted text-uppercase small">
+                            <i class="bi bi-text-paragraph"></i> Descripción
+                        </h6>
+                        {% if tarea.descripcion %}
+                            <!-- pre-wrap: mantiene los saltos de línea -->
+                            <p style="white-space: pre-wrap;">{{ tarea.descripcion }}</p>
+                        {% else %}
+                            <p class="text-secondary fst-italic">
+                                Esta tarea no tiene descripción.
+                            </p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Separador -->
+                <hr>
+
+                <!-- Botones de acción -->
+                <div class="d-flex gap-2 justify-content-end">
+                    <!-- Botón para eliminar -->
+                    <a href="{% url 'tareas:eliminar_tarea' tarea.id %}" 
+                       class="btn btn-danger"
+                       onclick="return confirm('¿Estás seguro de eliminar esta tarea?')">
+                        <i class="bi bi-trash"></i> Eliminar Tarea
+                    </a>
+                    
+                    <!-- Botón para volver a la lista -->
+                    <a href="{% url 'tareas:lista_tareas' %}" class="btn btn-outline-secondary">
+                        <i class="bi bi-list-task"></i> Ver Todas las Tareas
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Información adicional en el footer -->
+            <div class="card-footer text-muted">
+                <small>
+                    <i class="bi bi-person-circle"></i> 
+                    Creada por: <strong>{{ user.username }}</strong>
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

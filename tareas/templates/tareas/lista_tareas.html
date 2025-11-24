@@ -1,0 +1,96 @@
+{% extends 'tareas/base.html' %}
+
+{% block title %}Mis Tareas - Gestor de Tareas{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <!-- Encabezado de la página -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>
+                <i class="bi bi-list-task"></i> Mis Tareas
+            </h2>
+            <!-- Botón para agregar nueva tarea -->
+            <a href="{% url 'tareas:agregar_tarea' %}" class="btn btn-primary">
+                <i class="bi bi-plus-circle"></i> Nueva Tarea
+            </a>
+        </div>
+
+        <!-- Si hay tareas, mostrarlas -->
+        {% if tareas %}
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+                <!-- Itera sobre cada tarea en la lista -->
+                {% for tarea in tareas %}
+                    <div class="col">
+                        <!-- Tarjeta para cada tarea -->
+                        <div class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <!-- Título de la tarea -->
+                                <h5 class="card-title">
+                                    <i class="bi bi-check-circle text-success"></i>
+                                    {{ tarea.titulo }}
+                                </h5>
+                                
+                                <!-- Descripción de la tarea (cortada si es muy larga) -->
+                                <p class="card-text text-muted">
+                                    {% if tarea.descripcion %}
+                                        <!-- Muestra solo los primeros 100 caracteres -->
+                                        {{ tarea.descripcion|truncatewords:15 }}
+                                    {% else %}
+                                        <em class="text-secondary">Sin descripción</em>
+                                    {% endif %}
+                                </p>
+                                
+                                <!-- ID de la tarea (pequeño) -->
+                                <small class="text-muted">
+                                    <i class="bi bi-hash"></i> ID: {{ tarea.id }}
+                                </small>
+                            </div>
+                            
+                            <!-- Botones de acción -->
+                            <div class="card-footer bg-transparent border-top-0">
+                                <div class="d-flex gap-2">
+                                    <!-- Botón para ver detalle -->
+                                    <a href="{% url 'tareas:detalle_tarea' tarea.id %}" 
+                                       class="btn btn-sm btn-outline-primary flex-fill">
+                                        <i class="bi bi-eye"></i> Ver
+                                    </a>
+                                    
+                                    <!-- Botón para eliminar -->
+                                    <a href="{% url 'tareas:eliminar_tarea' tarea.id %}" 
+                                       class="btn btn-sm btn-outline-danger flex-fill"
+                                       onclick="return confirm('¿Estás seguro de eliminar esta tarea?')">
+                                        <i class="bi bi-trash"></i> Eliminar
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+            
+            <!-- Contador de tareas -->
+            <div class="alert alert-info mt-4">
+                <i class="bi bi-info-circle"></i> 
+                Total de tareas: <strong>{{ tareas|length }}</strong>
+            </div>
+        
+        <!-- Si NO hay tareas -->
+        {% else %}
+            <div class="text-center py-5">
+                <!-- Ícono grande -->
+                <i class="bi bi-inbox" style="font-size: 5rem; color: #ccc;"></i>
+                
+                <!-- Mensaje -->
+                <h3 class="text-muted mt-3">No tienes tareas aún</h3>
+                <p class="text-secondary">¡Comienza agregando tu primera tarea!</p>
+                
+                <!-- Botón para agregar -->
+                <a href="{% url 'tareas:agregar_tarea' %}" class="btn btn-primary btn-lg mt-3">
+                    <i class="bi bi-plus-circle"></i> Crear Primera Tarea
+                </a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
